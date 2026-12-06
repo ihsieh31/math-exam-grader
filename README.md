@@ -26,12 +26,12 @@
 - 一台 Mac。Apple 晶片或 Intel 都可以，App 會在你的電腦上編譯。
 - [Node.js](https://nodejs.org/) 22.12 以上，例如 `brew install node`。
 - 一個能執行指令、能看圖的 AI 工具。要同時改好幾格，這個工具要能開子代理（subagent）；不能開的話，可以每一格各開一個對話。
-- 這個 repo 如果是私人的，下載要用 [GitHub CLI](https://cli.github.com/)（`gh`），而且要先登入有權限的帳號。
+
 
 ## 安裝：貼一段話給 AI
 
 ```
-請幫我安裝「數學考卷批改」：如果 ~/math-exam-grader 已經存在，就執行 git -C ~/math-exam-grader pull；否則執行 gh repo clone ihsieh31/math-exam-grader ~/math-exam-grader。接著執行 sh ~/math-exam-grader/scripts/install.sh，最後把結果告訴我。遇到錯誤就讀錯誤訊息修好，再執行一次。
+請幫我安裝「數學考卷批改」：如果 ~/math-exam-grader 已經存在，就執行 git -C ~/math-exam-grader pull；否則執行 git clone https://github.com/ihsieh31/math-exam-grader ~/math-exam-grader。接著執行 sh ~/math-exam-grader/scripts/install.sh，最後把結果告訴我。遇到錯誤就讀錯誤訊息修好，再執行一次。
 ```
 
 安裝腳本會依序做這些事，大約需要幾分鐘：
@@ -121,7 +121,7 @@ AI 會依序做這些事：
 
 - **AI 說「App 沒有開啟」或「連不到 App」**：先打開 App，再請 AI 重試。如果 AI 工具擋下了本機連線，要允許它執行 `grade` 指令。
 - **第一次打開被擋**：在 App 上按右鍵 →「打開」。
-- **想讓別人也能安裝**：把 repo 改成公開（`gh repo edit ihsieh31/math-exam-grader --visibility public`），安裝那段話就能給任何人用。
+
 
 ## 開發
 

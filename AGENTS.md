@@ -40,4 +40,4 @@
   - 規則由 App 檢查（`agent.ts` 的 `score`），不只靠提示詞。
   - 不要加「方向性」的自動規則（例如「扣少一點」）。這是從「答案擺放標註」學到的教訓：那種規則會互相矛盾、矯枉過正。
 - **主控 AI 的指令**：`grade new "名稱" 學生.pdf 解答.pdf` 由主程式透過 IPC 請畫面轉 PDF（`src/renderer/src/importer.ts`，和「新增考試」共用）；`grade panes N` 設定格數。README 的批改提示詞靠這兩個指令做到一段話就開跑。
-- **GitHub**：`ihsieh31/math-exam-grader`（私人）。README 的兩段提示詞寫死了這個 repo 名稱和 `/Applications` 路徑，改名或改路徑時要一起改。
+- **GitHub**：`ihsieh31/math-exam-grader`（公開）。README 的兩段提示詞寫死了這個 repo 名稱和 `/Applications` 路徑，改名或改路徑時要一起改。
