@@ -1,0 +1,67 @@
+{
+  "name": "math-grader",
+  "productName": "數學考卷批改",
+  "version": "0.1.0",
+  "description": "多畫面 AI 批改數學手寫考卷（任何能執行指令、能看圖的 AI 都能用 grade 指令接上）",
+  "main": "./out/main/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --mac --dir",
+    "test": "vitest run",
+    "install:app": "sh scripts/install.sh"
+  },
+  "build": {
+    "appId": "tw.local.math-grader",
+    "productName": "數學考卷批改",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "grade",
+        "to": "grade"
+      },
+      {
+        "from": "AI操作說明.md",
+        "to": "AI操作說明.md"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.education",
+      "identity": null
+    }
+  },
+  "dependencies": {
+    "exceljs": "4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ihsieh31/math-exam-grader.git"
+  }
+}

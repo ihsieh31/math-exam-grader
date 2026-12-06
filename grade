@@ -1,0 +1,26 @@
+#!/bin/sh
+# AI 操作「數學考卷批改」的指令，用法見 AI操作說明.md。最後一個參數寫 - 時從標準輸入讀
+conf="${GRADE_AGENT_CONF:-$HOME/Library/Application Support/數學考卷批改/agent.conf}"
+app="${0%/Contents/Resources/grade}"
+
+for a in "$@"; do
+  shift
+  if [ "$a" = - ]; then set -- "$@" --data-urlencode "a@-"; else set -- "$@" --data-urlencode "a=$a"; fi
+done
+alive() { [ -f "$conf" ] && curl -s -o /dev/null --max-time 5 -K "$conf" -X POST --data "ping="; }
+
+if ! alive; then
+  [ "$app" != "$0" ] && [ -d "$app" ] || { echo "App 沒有開啟。請先打開「數學考卷批改」。" >&2; exit 1; }
+  env -u ELECTRON_RUN_AS_NODE open -g "$app"
+  n=0
+  until alive; do
+    n=$((n + 1))
+    [ $n -lt 40 ] || { echo "連不到 App。請確認「數學考卷批改」已經打開，而且你的工具允許本機連線，再試一次。" >&2; exit 1; }
+    sleep 0.5
+  done
+fi
+curl -s --fail-with-body --max-time 110 -K "$conf" --data-urlencode "dir=$PWD" "$@" && exit
+code=$?
+# 22 是 App 已經說明原因的失敗
+[ $code = 22 ] || echo "沒有收到 App 的回應（$code）。再執行一次同樣的指令就會接著做。" >&2
+exit 1
